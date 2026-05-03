@@ -1073,7 +1073,9 @@
     /* ── CONTACT ── */
     .contact-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
+      max-width: 500px;
+      margin: 0 auto;
       gap: 40px;
     }
 
@@ -1616,17 +1618,91 @@
         width: 100%;
       }
     }
-  
-  /* ── RTL OVERRIDES ── */
-  html[dir="rtl"] body { font-family: 'Cairo', var(--font-body); }
-  html[dir="rtl"] .hero h1, html[dir="rtl"] .section-heading, html[dir="rtl"] .logo, html[dir="rtl"] .product-name, html[dir="rtl"] .product-price { font-family: 'Cairo', var(--font-head); }
-  html[dir="rtl"] .cart-drawer { right: auto; left: -100%; border-left: none; border-right: 1px solid var(--border); }
-  html[dir="rtl"] .cart-drawer.open { left: 0; right: auto; }
-  html[dir="rtl"] .deal-right { text-align: left; }
-  html[dir="rtl"] .contact-detail { align-items: flex-start; }
-  html[dir="rtl"] .price-old { margin-right: 6px; margin-left: 0; }
-  html[dir="rtl"] .floating-badge.b1 { left: -20px; right: auto; }
-  html[dir="rtl"] .floating-badge.b2 { right: -30px; left: auto; }
+
+    /* ── RTL OVERRIDES ── */
+    html[dir="rtl"] body {
+      font-family: 'Cairo', var(--font-body);
+    }
+
+    html[dir="rtl"] .hero h1,
+    html[dir="rtl"] .section-heading,
+    html[dir="rtl"] .logo,
+    html[dir="rtl"] .product-name,
+    html[dir="rtl"] .product-price {
+      font-family: 'Cairo', var(--font-head);
+    }
+
+    html[dir="rtl"] .cart-drawer {
+      right: auto;
+      left: -100%;
+      border-left: none;
+      border-right: 1px solid var(--border);
+    }
+
+    html[dir="rtl"] .cart-drawer.open {
+      left: 0;
+      right: auto;
+    }
+
+    html[dir="rtl"] .deal-right {
+      text-align: left;
+    }
+
+    html[dir="rtl"] .contact-detail {
+      align-items: flex-start;
+    }
+
+    html[dir="rtl"] .price-old {
+      margin-right: 6px;
+      margin-left: 0;
+    }
+
+    html[dir="rtl"] .floating-badge.b1 {
+      left: -20px;
+      right: auto;
+    }
+
+    html[dir="rtl"] .floating-badge.b2 {
+      right: -30px;
+      left: auto;
+    }
+
+    /* ── MICRO-ANIMATIONS ── */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .fade-init {
+      opacity: 0;
+    }
+
+    .animate-in {
+      animation: fadeInUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      border-color: var(--gold);
+    }
+
+    .product-image img {
+      transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.1);
+    }
+
+    \n
   </style>
 </head>
 
@@ -1649,12 +1725,10 @@
         <span class="search-icon">🔍</span>
         <input type="text" placeholder="Search phones, accessories..." />
       </div>
-      
-    <button class="cart-btn" style="background: transparent; color: var(--gold); border: 1px solid var(--border);" id="lang-toggle" onclick="toggleLang()">العربية</button>
-    <button class="cart-btn" onclick="openCart()">
 
-        🛒 Cart <div class="cart-badge" id="cart-count">0</div>
-      </button>
+      <button class="cart-btn" style="background: transparent; color: var(--gold); border: 1px solid var(--border);"
+        id="lang-toggle" onclick="toggleLang()">العربية</button>
+
     </div>
   </nav>
 
@@ -1800,12 +1874,10 @@
           <div class="product-name">iPhone 16 Pro Max</div>
           <div class="product-specs">256GB · Titanium Black · 5G</div>
           <div class="product-footer">
-            <div><span class="product-price">KD 149.900</span></div>
             <div class="stars">★★★★★</div>
           </div>
         </div>
-        <button class="add-to-cart"
-          onclick="addToCart('iPhone 16 Pro Max','images/product1.jpg','KD 149.900',149.9)">Add to Cart</button>
+        <a href="#contact" class="add-to-cart" style="text-decoration:none; text-align:center;">Enquire Now</a>
       </div>
 
       <div class="product-card">
@@ -1818,12 +1890,10 @@
           <div class="product-name">Galaxy S25 Ultra</div>
           <div class="product-specs">512GB · Titanium Gray · S Pen</div>
           <div class="product-footer">
-            <div><span class="product-price">KD 139.500</span><span class="price-old">KD 159</span></div>
             <div class="stars">★★★★★</div>
           </div>
         </div>
-        <button class="add-to-cart" onclick="addToCart('Galaxy S25 Ultra','images/product2.jpg','KD 139.500',139.5)">Add
-          to Cart</button>
+        <a href="#contact" class="add-to-cart" style="text-decoration:none; text-align:center;">Enquire Now</a>
       </div>
 
       <div class="product-card">
@@ -1836,12 +1906,10 @@
           <div class="product-name">Pixel 9 Pro XL</div>
           <div class="product-specs">256GB · Obsidian · AI Camera</div>
           <div class="product-footer">
-            <div><span class="product-price">KD 119.000</span></div>
             <div class="stars">★★★★☆</div>
           </div>
         </div>
-        <button class="add-to-cart" onclick="addToCart('Pixel 9 Pro XL','images/product3.jpg','KD 119.000',119.0)">Add
-          to Cart</button>
+        <a href="#contact" class="add-to-cart" style="text-decoration:none; text-align:center;">Enquire Now</a>
       </div>
 
       <div class="product-card">
@@ -1854,12 +1922,10 @@
           <div class="product-name">AirPods Pro 2</div>
           <div class="product-specs">Active Noise Cancellation · USB-C</div>
           <div class="product-footer">
-            <div><span class="product-price">KD 39.500</span><span class="price-old">KD 49</span></div>
             <div class="stars">★★★★★</div>
           </div>
         </div>
-        <button class="add-to-cart" onclick="addToCart('AirPods Pro 2','images/product4.jpg','KD 39.500',39.5)">Add to
-          Cart</button>
+        <a href="#contact" class="add-to-cart" style="text-decoration:none; text-align:center;">Enquire Now</a>
       </div>
 
       <div class="product-card">
@@ -1872,12 +1938,10 @@
           <div class="product-name">Apple Watch Series 10</div>
           <div class="product-specs">46mm · GPS · Aluminium Case</div>
           <div class="product-footer">
-            <div><span class="product-price">KD 74.900</span></div>
             <div class="stars">★★★★★</div>
           </div>
         </div>
-        <button class="add-to-cart"
-          onclick="addToCart('Apple Watch Series 10','images/product5.jpg','KD 74.900',74.9)">Add to Cart</button>
+        <a href="#contact" class="add-to-cart" style="text-decoration:none; text-align:center;">Enquire Now</a>
       </div>
 
       <div class="product-card">
@@ -1890,12 +1954,10 @@
           <div class="product-name">OnePlus 13</div>
           <div class="product-specs">512GB · Midnight Ocean · 100W</div>
           <div class="product-footer">
-            <div><span class="product-price">KD 89.000</span><span class="price-old">KD 105</span></div>
             <div class="stars">★★★★☆</div>
           </div>
         </div>
-        <button class="add-to-cart" onclick="addToCart('OnePlus 13','images/product6.jpg','KD 89.000',89.0)">Add to
-          Cart</button>
+        <a href="#contact" class="add-to-cart" style="text-decoration:none; text-align:center;">Enquire Now</a>
       </div>
 
       <div class="product-card">
@@ -1907,12 +1969,10 @@
           <div class="product-name">Galaxy Z Fold 6</div>
           <div class="product-specs">256GB · Navy · Foldable AMOLED</div>
           <div class="product-footer">
-            <div><span class="product-price">KD 179.900</span></div>
             <div class="stars">★★★★☆</div>
           </div>
         </div>
-        <button class="add-to-cart" onclick="addToCart('Galaxy Z Fold 6','images/product7.jpg','KD 179.900',179.9)">Add
-          to Cart</button>
+        <a href="#contact" class="add-to-cart" style="text-decoration:none; text-align:center;">Enquire Now</a>
       </div>
 
       <div class="product-card">
@@ -1925,12 +1985,10 @@
           <div class="product-name">Xiaomi 14 Ultra</div>
           <div class="product-specs">512GB · Black · Leica Optics</div>
           <div class="product-footer">
-            <div><span class="product-price">KD 99.000</span><span class="price-old">KD 119</span></div>
             <div class="stars">★★★★★</div>
           </div>
         </div>
-        <button class="add-to-cart" onclick="addToCart('Xiaomi 14 Ultra','images/product8.jpg','KD 99.000',99.0)">Add to
-          Cart</button>
+        <a href="#contact" class="add-to-cart" style="text-decoration:none; text-align:center;">Enquire Now</a>
       </div>
 
     </div>
@@ -1944,13 +2002,9 @@
         <h2>The New<br /><em>iPhone 16 Pro</em><br />is Here</h2>
         <p class="featured-desc">Titanium design, A18 Pro chip, and the most advanced camera system ever in an iPhone —
           available now at Tele Tec Mobiles.</p>
-        <div class="featured-price-block">
-          <span class="featured-price">KD 129.900</span>
-          <span class="featured-old">KD 149.900</span>
-        </div>
+
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn-primary" onclick="addToCart('iPhone 16 Pro','images/product9.jpg','KD 129.900',129.9)">Add
-            to Cart</button>
+
           <a href="#contact" class="btn-ghost">Enquire Now</a>
         </div>
       </div>
@@ -1963,8 +2017,8 @@
     <div class="section-header">
       <div>
         <div class="section-label">Save More</div>
-        <h2 class="section-heading">Today's Best Deals</h2>
-        <p class="section-sub">Limited-time offers — grab them while stocks last.</p>
+        <h2 class="section-heading">Highlighted Products</h2>
+        <p class="section-sub">Explore our most demanded premium accessories.</p>
       </div>
       <a href="#" class="view-all">All deals →</a>
     </div>
@@ -1976,77 +2030,53 @@
           <div class="deal-name">Galaxy Buds3 Pro</div>
           <div class="deal-spec">ANC · Hi-Fi · IP57</div>
         </div>
-        <div class="deal-right">
-          <div class="deal-price">KD 28.500</div>
-          <div class="deal-old">KD 39</div>
-          <div class="deal-save">Save 27%</div>
-        </div>
       </div>
-      <div class="deal-card">
-        <div class="deal-icon">🔋</div>
-        <div class="deal-info">
-          <div class="deal-brand">Anker</div>
-          <div class="deal-name">Power Bank 26800mAh</div>
-          <div class="deal-spec">65W USB-C · Fast Charge</div>
-        </div>
-        <div class="deal-right">
-          <div class="deal-price">KD 14.900</div>
-          <div class="deal-old">KD 22</div>
-          <div class="deal-save">Save 32%</div>
-        </div>
+    </div>
+    <div class="deal-card">
+      <div class="deal-icon">🔋</div>
+      <div class="deal-info">
+        <div class="deal-brand">Anker</div>
+        <div class="deal-name">Power Bank 26800mAh</div>
+        <div class="deal-spec">65W USB-C · Fast Charge</div>
       </div>
-      <div class="deal-card">
-        <div class="deal-icon">⌚</div>
-        <div class="deal-info">
-          <div class="deal-brand">Samsung</div>
-          <div class="deal-name">Galaxy Watch 7</div>
-          <div class="deal-spec">44mm · BioActive Sensor</div>
-        </div>
-        <div class="deal-right">
-          <div class="deal-price">KD 54.900</div>
-          <div class="deal-old">KD 70</div>
-          <div class="deal-save">Save 22%</div>
-        </div>
+    </div>
+    </div>
+    <div class="deal-card">
+      <div class="deal-icon">⌚</div>
+      <div class="deal-info">
+        <div class="deal-brand">Samsung</div>
+        <div class="deal-name">Galaxy Watch 7</div>
+        <div class="deal-spec">44mm · BioActive Sensor</div>
       </div>
-      <div class="deal-card">
-        <div class="deal-icon">🖥️</div>
-        <div class="deal-info">
-          <div class="deal-brand">Xiaomi</div>
-          <div class="deal-name">Pad 6S Pro</div>
-          <div class="deal-spec">12.4" · 144Hz · 10000mAh</div>
-        </div>
-        <div class="deal-right">
-          <div class="deal-price">KD 79.000</div>
-          <div class="deal-old">KD 99</div>
-          <div class="deal-save">Save 20%</div>
-        </div>
+    </div>
+    </div>
+    <div class="deal-card">
+      <div class="deal-icon">🖥️</div>
+      <div class="deal-info">
+        <div class="deal-brand">Xiaomi</div>
+        <div class="deal-name">Pad 6S Pro</div>
+        <div class="deal-spec">12.4" · 144Hz · 10000mAh</div>
       </div>
-      <div class="deal-card">
-        <div class="deal-icon">🛡️</div>
-        <div class="deal-info">
-          <div class="deal-brand">Spigen</div>
-          <div class="deal-name">Case Bundle (Any Phone)</div>
-          <div class="deal-spec">Case + Screen Protector</div>
-        </div>
-        <div class="deal-right">
-          <div class="deal-price">KD 4.500</div>
-          <div class="deal-old">KD 8</div>
-          <div class="deal-save">Save 44%</div>
-        </div>
+    </div>
+    </div>
+    <div class="deal-card">
+      <div class="deal-icon">🛡️</div>
+      <div class="deal-info">
+        <div class="deal-brand">Spigen</div>
+        <div class="deal-name">Case Bundle (Any Phone)</div>
+        <div class="deal-spec">Case + Screen Protector</div>
       </div>
-      <div class="deal-card">
-        <div class="deal-icon">🔌</div>
-        <div class="deal-info">
-          <div class="deal-brand">Baseus</div>
-          <div class="deal-name">100W GaN Charger</div>
-          <div class="deal-spec">4 Ports · Foldable Plug</div>
-        </div>
-        <div class="deal-right">
-          <div class="deal-price">KD 9.900</div>
-          <div class="deal-old">KD 15</div>
-          <div class="deal-save">Save 34%</div>
-        </div>
+    </div>
+    </div>
+    <div class="deal-card">
+      <div class="deal-icon">🔌</div>
+      <div class="deal-info">
+        <div class="deal-brand">Baseus</div>
+        <div class="deal-name">100W GaN Charger</div>
+        <div class="deal-spec">4 Ports · Foldable Plug</div>
       </div>
+    </div>
+    </div>
     </div>
   </section>
 
@@ -2131,11 +2161,14 @@
 
   <!-- CONTACT -->
   <section id="contact" style="background: var(--surface); border-top: 1px solid var(--border);">
-    <div class="section-label">Get in Touch</div>
-    <h2 class="section-heading">Visit or Contact Us</h2>
-    <p class="section-sub">We're here to help — in store, by phone, or online.</p>
-    <div class="contact-grid">
-      <div class="contact-info">
+    <div style="max-width: 500px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 40px;">
+        <div class="section-label" style="justify-content: center;">Get in Touch</div>
+        <h2 class="section-heading">Visit or Contact Us</h2>
+        <p class="section-sub">We're here to help — in store, by phone, or online.</p>
+      </div>
+      <div class="contact-grid" style="display: block;">
+        <div class="contact-info">
         <h3>Store Information</h3>
         <div class="contact-detail">
           <div class="contact-icon">📍</div>
@@ -2184,41 +2217,7 @@
             class="directions-btn">Get Directions →</a>
         </div>
       </div>
-      <div class="contact-form">
-        <h3>Send an Enquiry</h3>
-        <div class="form-row">
-          <div class="form-group">
-            <label>First Name</label>
-            <input type="text" placeholder="Ahmed" />
-          </div>
-          <div class="form-group">
-            <label>Last Name</label>
-            <input type="text" placeholder="Al-Rashid" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Phone / WhatsApp</label>
-          <input type="tel" placeholder="+965 XXXX XXXX" />
-        </div>
-        <div class="form-group">
-          <label>I'm interested in</label>
-          <select>
-            <option>Buying a smartphone</option>
-            <option>Accessories & gadgets</option>
-            <option>Trade-in / exchange</option>
-            <option>Repair service</option>
-            <option>Bulk / corporate order</option>
-            <option>Something else</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Message</label>
-          <textarea
-            placeholder="Tell us what you're looking for and we'll get back to you as soon as possible..."></textarea>
-        </div>
-        <button class="btn-primary" style="width:100%;text-align:center;"
-          onclick="showToast('✅ Message sent! We\'ll contact you shortly.')">Send Enquiry</button>
-      </div>
+    </div>
     </div>
   </section>
 
@@ -2281,29 +2280,6 @@
     </div>
   </footer>
 
-  <!-- CART DRAWER -->
-  <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
-  <div class="cart-drawer" id="cart-drawer">
-    <div class="cart-header">
-      <div class="cart-title">Shopping Cart</div>
-      <button class="cart-close" onclick="closeCart()">✕</button>
-    </div>
-    <div class="cart-items" id="cart-items">
-      <div class="cart-empty">
-        <div class="empty-icon">🛒</div>
-        <p>Your cart is empty.<br />Start shopping!</p>
-      </div>
-    </div>
-    <div class="cart-footer" id="cart-footer" style="display:none;">
-      <div class="cart-total">
-        <span>Total</span>
-        <span class="cart-total-price" id="cart-total">KD 0.000</span>
-      </div>
-      <button class="checkout-btn" onclick="showToast('🎉 Order placed! We\'ll contact you to confirm.')">Checkout via
-        WhatsApp</button>
-    </div>
-  </div>
-
   <!-- TOAST -->
   <div class="toast" id="toast">
     <span class="toast-icon" id="toast-icon"></span>
@@ -2311,280 +2287,198 @@
   </div>
 
   <script>
-    
-  let currentLang = 'en';
-  const enStrings = new Map();
-  const translations = {
-    ar: {
-      "Categories": "الأقسام",
-      "Products": "المنتجات",
-      "Deals": "العروض",
-      "Contact": "اتصل بنا",
-      "Search phones, accessories...": "ابحث عن الهواتف ، الإكسسوارات...",
-      "Cart": "العربة",
-      "★ Kuwait's Trusted Mobile Store": "★ متجر الموبايلات الموثوق بالكويت",
-      "Your Next": "هاتفك",
-      "Favourite Phone": "المفضل",
-      "Awaits You": "في انتظارك",
-      "Discover the latest smartphones, accessories, and trade-in deals at Tele Tec Mobiles — Hawally's premier mobile destination since day one.": "اكتشف أحدث الهواتف الذكية والإكسسوارات وعروض الاستبدال في تلي تك موبايل — وجهة الموبايلات الأولى في حولي منذ اليوم الأول.",
-      "Shop Now": "تسوق الآن",
-      "Visit Our Store": "قم بزيارة متجرنا",
-      "500+": "500+",
-      "4.0★": "4.0★",
-      "24hr": "24 ساعة",
-      "Products": "المنتجات",
-      "Google Rating": "تقييم جوجل",
-      "Fast Delivery": "توصيل سريع",
-      "New iPhone 16 Pro": "آيفون 16 برو الجديد",
-      "TELE TEC MOBILES": "تيلي تك موبايل",
-      "Phones": "هواتف",
-      "Audio": "صوتيات",
-      "Watches": "ساعات",
-      "Power": "شواحن",
-      "Free same-day delivery": "توصيل مجاني في نفس اليوم",
-      "Browse": "تصفح",
-      "Shop by Category": "تسوق حسب القسم",
-      "Everything you need for your digital life — in one place.": "كل ما تحتاجه لحياتك الرقمية — في مكان واحد.",
-      "See all →": "عرض الكل ←",
-      "Smartphones": "الهواتف الذكية",
-      "120+ models": "120+ موديل",
-      "Earbuds & headphones": "سماعات الأذن والرأس",
-      "Smartwatches": "الساعات الذكية",
-      "30+ brands": "30+ علامة تجارية",
-      "Power Banks": "بنوك الطاقة",
-      "All capacities": "جميع السعات",
-      "Cases & Covers": "أغطية وحافظات",
-      "For every phone": "لكل الهواتف",
-      "Chargers": "شواحن",
-      "Fast & wireless": "سريع ولاسلكي",
-      "Photography": "التصوير",
-      "Lenses & tripods": "عدسات وحوامل",
-      "Storage": "تخزين",
-      "SD cards & drives": "بطاقات SD ومحركات",
-      "Featured": "مميز",
-      "Latest Arrivals": "أحدث الواصلين",
-      "Hand-picked flagship devices and hot-sellers, freshly stocked.": "أجهزة رائدة ومبيعات سريعة مختارة بعناية، متوفرة الآن.",
-      "All products →": "جميع المنتجات ←",
-      "NEW": "جديد",
-      "HOT": "رائج",
-      "SALE": "تخفيض",
-      "Add to Cart": "أضف للعربة",
-      "★ Editor's Pick": "★ اختيار المحرر",
-      "The New": "الجديد",
-      "iPhone 16 Pro": "آيفون 16 برو",
-      "is Here": "هنا",
-      "Titanium design, A18 Pro chip, and the most advanced camera system ever in an iPhone — available now at Tele Tec Mobiles.": "تصميم تيتانيوم، رقاقة A18 Pro، ونظام كاميرا الأكثر تقدماً على الإطلاق في الآيفون — متوفر الآن في تيلي تك موبايل.",
-      "Enquire Now": "استفسر الآن",
-      "Save More": "وفر أكثر",
-      "Today's Best Deals": "أفضل عروض اليوم",
-      "Limited-time offers — grab them while stocks last.": "عروض لفترة محدودة — اغتنمها قبل نفاذ الكمية.",
-      "All deals →": "جميع العروض ←",
-      "Save 27%": "وفر 27%",
-      "Save 32%": "وفر 32%",
-      "Save 22%": "وفر 22%",
-      "Save 20%": "وفر 20%",
-      "Save 44%": "وفر 44%",
-      "Save 34%": "وفر 34%",
-      "Why Tele Tec": "لماذا تيلي تك",
-      "Shopping Made Easy": "التسوق أصبح سهلاً",
-      "We go beyond just selling phones.": "نحن نتجاوز مجرد بيع الهواتف.",
-      "Same-Day Delivery": "توصيل في نفس اليوم",
-      "Order before 2 PM and receive your device the same day across Kuwait.": "اطلب قبل الساعة 2 ظهرًا واستلم جهازك في نفس اليوم عبر الكويت.",
-      "100% Genuine Products": "منتجات أصلية 100%",
-      "Every device is officially imported and comes with a valid warranty.": "كل جهاز مستورد رسمياً ويأتي بضمان ساري.",
-      "Easy Trade-In": "استبدال سهل",
-      "Trade your old device for instant credit toward your next purchase.": "استبدل جهازك القديم للحصول على رصيد فوري لعمليتك القادمة.",
-      "Expert After-Sales": "خدمة ما بعد البيع",
-      "Our technicians handle screen repairs, data transfer, and setup for free.": "يقوم فنيونا بإصلاح الشاشات، نقل البيانات، والإعداد مجاناً.",
-      "Flexible Payments": "دفعات مرنة",
-      "KNET, credit cards, and installment plans available with 0% interest.": "متوفر كي نت والبطاقات الائتمانية وخطط التقسيط بفائدة 0%.",
-      "Price Match": "مطابقة الأسعار",
-      "Found it cheaper elsewhere? We'll beat any verified local price.": "هل وجدته أرخص في مكان آخر؟ سننافس أي سعر محلي معتمد.",
-      "Reviews": "المراجعات",
-      "What Our Customers Say": "ماذا يقول عملاؤنا",
-      "Trusted by hundreds of happy customers in Hawally and beyond.": "موثوق بها من قبل مئات العملاء السعداء في حولي وما بعدها.",
-      '"Best phone shop in Hawally! Got my iPhone 16 Pro here and the service was amazing. Staff is knowledgeable and the price was the best I found."': '"أفضل متجر هواتف في حولي! حصلت على آيفون 16 برو هنا وكانت الخدمة مذهلة. الموظفون ذوو خبرة والسعر هو الأفضل الذي وجدته."',
-      '"Came in to trade my old Samsung. They gave me a fair value and the new device was set up and ready to go in 20 minutes. Very professional."': '"جئت لاستبدال جهازي السامسونج القديم. أعطوني قيمة عادلة وكان الجهاز الجديد جاهزًا للإعداد والانطلاق في غضون 20 دقيقة. محترفون جدًا."',
-      '"Great selection of accessories that you won\'t find in other shops. Quick same-day delivery when I ordered online. Will definitely be back."': '"تشكيلة رائعة من الإكسسوارات التي لن تجدها في المتاجر الأخرى. توصيل في نفس اليوم سريع عندما طلبت عبر الإنترنت. سأعود بالتأكيد."',
-      "Get in Touch": "تواصل معنا",
-      "Visit or Contact Us": "قم بزيارتنا أو اتصل بنا",
-      "We're here to help — in store, by phone, or online.": "نحن هنا للمساعدة — في المتجر، عبر الهاتف، أو عبر الإنترنت.",
-      "Store Information": "معلومات المتجر",
-      "Address": "العنوان",
-      "Located in: Xpcenter": "يقع في: Xpcenter",
-      "Phone": "الهاتف",
-      "Opening Hours": "ساعات العمل",
-      "Sat – Thu: 10:00 AM – 10:00 PM": "السبت – الخميس: 10:00 صباحًا – 10:00 مساءً",
-      "Fri: 2:00 PM – 10:00 PM": "الجمعة: 2:00 مساءً – 10:00 مساءً",
-      "Also on": "أيضاً على",
-      "WhatsApp": "واتساب",
-      "Instagram": "إنستغرام",
-      "Get Directions →": "احصل على الاتجاهات ←",
-      "Send an Enquiry": "أرسل استفسار",
-      "First Name": "الاسم الأول",
-      "Ahmed": "أحمد",
-      "Last Name": "الاسم الأخير",
-      "Al-Rashid": "الراشد",
-      "Phone / WhatsApp": "هاتف / واتساب",
-      "I'm interested in": "أنا مهتم بـ",
-      "Buying a smartphone": "شراء هاتف ذكي",
-      "Accessories & gadgets": "إكسسوارات وأجهزة",
-      "Trade-in / exchange": "استبدال / تبديل",
-      "Repair service": "خدمات التصليح",
-      "Bulk / corporate order": "طلب تجاري / كميات",
-      "Something else": "شيء آخر",
-      "Message": "رسالة",
-      "Send Enquiry": "إرسال استفسار",
-      "Kuwait's trusted destination for smartphones, accessories, and expert mobile advice. Located in the heart of Hawally.": "وجهة الكويت الموثوقة للهواتف الذكية والإكسسوارات ومشورة الخبراء. تقع في قلب حولي.",
-      "Services": "الخدمات",
-      "Support": "الدعم",
-      "Tablets": "أجهزة لوحية",
-      "Device Repair": "تصليح الأجهزة",
-      "Delivery": "التوصيل",
-      "Installments": "الأقساط",
-      "Corporate Sales": "مبيعات الشركات",
-      "Track Order": "تتبع الطلب",
-      "Return Policy": "سياسة الإرجاع",
-      "Warranty": "الضمان",
-      "FAQ": "الأسئلة الشائعة",
-      "Contact Us": "اتصل بنا",
-      "Shopping Cart": "عربة التسوق",
-      "Your cart is empty.": "عربتك فارغة.",
-      "Start shopping!": "أبدأ بالتسوق!",
-      "Total": "الإجمالي",
-      "Checkout via WhatsApp": "إتمام الشراء عبر الواتساب"
-    }
-  };
 
-  function toggleLang() {
-    currentLang = currentLang === 'en' ? 'ar' : 'en';
-    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-    document.documentElement.lang = currentLang;
-    
-    if (currentLang === 'ar') translateToAr();
-    else restoreEn();
-    
-    document.getElementById('lang-toggle').innerText = currentLang === 'en' ? 'العربية' : 'English';
-  }
-
-  function translateToAr() {
-    const skipSelectors = '.cart-items, nav, script, style'; // Skip modifying cart generated raw, we apply translation later if needed, wait, better to traverse all text nodes carefully!
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-    let node;
-    while ((node = walker.nextNode())) {
-      let str = node.nodeValue.trim();
-      if (str && translations.ar[str]) {
-        if (!enStrings.has(node)) enStrings.set(node, node.nodeValue);
-        node.nodeValue = node.nodeValue.replace(str, translations.ar[str]);
+    let currentLang = 'en';
+    const enStrings = new Map();
+    const translations = {
+      ar: {
+        "Categories": "الأقسام",
+        "Products": "المنتجات",
+        "Deals": "العروض",
+        "Contact": "اتصل بنا",
+        "Search phones, accessories...": "ابحث عن الهواتف ، الإكسسوارات...",
+        "★ Kuwait's Trusted Mobile Store": "★ متجر الموبايلات الموثوق بالكويت",
+        "Your Next": "هاتفك",
+        "Favourite Phone": "المفضل",
+        "Awaits You": "في انتظارك",
+        "Discover the latest smartphones, accessories, and trade-in deals at Tele Tec Mobiles — Hawally's premier mobile destination since day one.": "اكتشف أحدث الهواتف الذكية والإكسسوارات وعروض الاستبدال في تلي تك موبايل — وجهة الموبايلات الأولى في حولي منذ اليوم الأول.",
+        "Shop Now": "تسوق الآن",
+        "Visit Our Store": "قم بزيارة متجرنا",
+        "500+": "500+",
+        "4.0★": "4.0★",
+        "24hr": "24 ساعة",
+        "Products": "المنتجات",
+        "Google Rating": "تقييم جوجل",
+        "Fast Delivery": "توصيل سريع",
+        "New iPhone 16 Pro": "آيفون 16 برو الجديد",
+        "TELE TEC MOBILES": "تيلي تك موبايل",
+        "Phones": "هواتف",
+        "Audio": "صوتيات",
+        "Watches": "ساعات",
+        "Power": "شواحن",
+        "Free same-day delivery": "توصيل مجاني في نفس اليوم",
+        "Browse": "تصفح",
+        "Shop by Category": "تسوق حسب القسم",
+        "Everything you need for your digital life — in one place.": "كل ما تحتاجه لحياتك الرقمية — في مكان واحد.",
+        "See all →": "عرض الكل ←",
+        "Smartphones": "الهواتف الذكية",
+        "120+ models": "120+ موديل",
+        "Earbuds & headphones": "سماعات الأذن والرأس",
+        "Smartwatches": "الساعات الذكية",
+        "30+ brands": "30+ علامة تجارية",
+        "Power Banks": "بنوك الطاقة",
+        "All capacities": "جميع السعات",
+        "Cases & Covers": "أغطية وحافظات",
+        "For every phone": "لكل الهواتف",
+        "Chargers": "شواحن",
+        "Fast & wireless": "سريع ولاسلكي",
+        "Photography": "التصوير",
+        "Lenses & tripods": "عدسات وحوامل",
+        "Storage": "تخزين",
+        "SD cards & drives": "بطاقات SD ومحركات",
+        "Featured": "مميز",
+        "Latest Arrivals": "أحدث الواصلين",
+        "Hand-picked flagship devices and hot-sellers, freshly stocked.": "أجهزة رائدة ومبيعات سريعة مختارة بعناية، متوفرة الآن.",
+        "All products →": "جميع المنتجات ←",
+        "NEW": "جديد",
+        "HOT": "رائج",
+        "SALE": "تخفيض",
+        "★ Editor's Pick": "★ اختيار المحرر",
+        "The New": "الجديد",
+        "iPhone 16 Pro": "آيفون 16 برو",
+        "is Here": "هنا",
+        "Titanium design, A18 Pro chip, and the most advanced camera system ever in an iPhone — available now at Tele Tec Mobiles.": "تصميم تيتانيوم، رقاقة A18 Pro، ونظام كاميرا الأكثر تقدماً على الإطلاق في الآيفون — متوفر الآن في تيلي تك موبايل.",
+        "Enquire Now": "استفسر الآن",
+        "Save More": "وفر أكثر",
+        "Highlighted Products": "المنتجات المميزة",
+        "Explore our most demanded premium accessories.": "اكتشف إكسسواراتنا المميزة الأكثر طلباً.",
+        "All deals →": "جميع العروض ←",
+        "Save 27%": "وفر 27%",
+        "Save 32%": "وفر 32%",
+        "Save 22%": "وفر 22%",
+        "Save 20%": "وفر 20%",
+        "Save 44%": "وفر 44%",
+        "Save 34%": "وفر 34%",
+        "Why Tele Tec": "لماذا تيلي تك",
+        "Shopping Made Easy": "التسوق أصبح سهلاً",
+        "We go beyond just selling phones.": "نحن نتجاوز مجرد بيع الهواتف.",
+        "Same-Day Delivery": "توصيل في نفس اليوم",
+        "Order before 2 PM and receive your device the same day across Kuwait.": "اطلب قبل الساعة 2 ظهرًا واستلم جهازك في نفس اليوم عبر الكويت.",
+        "100% Genuine Products": "منتجات أصلية 100%",
+        "Every device is officially imported and comes with a valid warranty.": "كل جهاز مستورد رسمياً ويأتي بضمان ساري.",
+        "Easy Trade-In": "استبدال سهل",
+        "Trade your old device for instant credit toward your next purchase.": "استبدل جهازك القديم للحصول على رصيد فوري لعمليتك القادمة.",
+        "Expert After-Sales": "خدمة ما بعد البيع",
+        "Our technicians handle screen repairs, data transfer, and setup for free.": "يقوم فنيونا بإصلاح الشاشات، نقل البيانات، والإعداد مجاناً.",
+        "Flexible Payments": "دفعات مرنة",
+        "KNET, credit cards, and installment plans available with 0% interest.": "متوفر كي نت والبطاقات الائتمانية وخطط التقسيط بفائدة 0%.",
+        "Price Match": "مطابقة الأسعار",
+        "Found it cheaper elsewhere? We'll beat any verified local price.": "هل وجدته أرخص في مكان آخر؟ سننافس أي سعر محلي معتمد.",
+        "Reviews": "المراجعات",
+        "What Our Customers Say": "ماذا يقول عملاؤنا",
+        "Trusted by hundreds of happy customers in Hawally and beyond.": "موثوق بها من قبل مئات العملاء السعداء في حولي وما بعدها.",
+        '"Best phone shop in Hawally! Got my iPhone 16 Pro here and the service was amazing. Staff is knowledgeable and the price was the best I found."': '"أفضل متجر هواتف في حولي! حصلت على آيفون 16 برو هنا وكانت الخدمة مذهلة. الموظفون ذوو خبرة والسعر هو الأفضل الذي وجدته."',
+        '"Came in to trade my old Samsung. They gave me a fair value and the new device was set up and ready to go in 20 minutes. Very professional."': '"جئت لاستبدال جهازي السامسونج القديم. أعطوني قيمة عادلة وكان الجهاز الجديد جاهزًا للإعداد والانطلاق في غضون 20 دقيقة. محترفون جدًا."',
+        '"Great selection of accessories that you won\'t find in other shops. Quick same-day delivery when I ordered online. Will definitely be back."': '"تشكيلة رائعة من الإكسسوارات التي لن تجدها في المتاجر الأخرى. توصيل في نفس اليوم سريع عندما طلبت عبر الإنترنت. سأعود بالتأكيد."',
+        "Get in Touch": "تواصل معنا",
+        "Visit or Contact Us": "قم بزيارتنا أو اتصل بنا",
+        "We're here to help — in store, by phone, or online.": "نحن هنا للمساعدة — في المتجر، عبر الهاتف، أو عبر الإنترنت.",
+        "Store Information": "معلومات المتجر",
+        "Address": "العنوان",
+        "Located in: Xpcenter": "يقع في: Xpcenter",
+        "Phone": "الهاتف",
+        "Opening Hours": "ساعات العمل",
+        "Sat – Thu: 10:00 AM – 10:00 PM": "السبت – الخميس: 10:00 صباحًا – 10:00 مساءً",
+        "Fri: 2:00 PM – 10:00 PM": "الجمعة: 2:00 مساءً – 10:00 مساءً",
+        "Also on": "أيضاً على",
+        "WhatsApp": "واتساب",
+        "Instagram": "إنستغرام",
+        "Get Directions →": "احصل على الاتجاهات ←",
+        "Send an Enquiry": "أرسل استفسار",
+        "First Name": "الاسم الأول",
+        "Ahmed": "أحمد",
+        "Last Name": "الاسم الأخير",
+        "Al-Rashid": "الراشد",
+        "Phone / WhatsApp": "هاتف / واتساب",
+        "I'm interested in": "أنا مهتم بـ",
+        "Buying a smartphone": "شراء هاتف ذكي",
+        "Accessories & gadgets": "إكسسوارات وأجهزة",
+        "Trade-in / exchange": "استبدال / تبديل",
+        "Repair service": "خدمات التصليح",
+        "Bulk / corporate order": "طلب تجاري / كميات",
+        "Something else": "شيء آخر",
+        "Message": "رسالة",
+        "Send Enquiry": "إرسال استفسار",
+        "Kuwait's trusted destination for smartphones, accessories, and expert mobile advice. Located in the heart of Hawally.": "وجهة الكويت الموثوقة للهواتف الذكية والإكسسوارات ومشورة الخبراء. تقع في قلب حولي.",
+        "Services": "الخدمات",
+        "Support": "الدعم",
+        "Tablets": "أجهزة لوحية",
+        "Device Repair": "تصليح الأجهزة",
+        "Delivery": "التوصيل",
+        "Installments": "الأقساط",
+        "Corporate Sales": "مبيعات الشركات",
+        "Track Order": "تتبع الطلب",
+        "Return Policy": "سياسة الإرجاع",
+        "Warranty": "الضمان",
+        "FAQ": "الأسئلة الشائعة",
+        "Contact Us": "اتصل بنا",
       }
+    };
+
+    function toggleLang() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.documentElement.lang = currentLang;
+
+      if (currentLang === 'ar') translateToAr();
+      else restoreEn();
+
+      document.getElementById('lang-toggle').innerText = currentLang === 'en' ? 'العربية' : 'English';
     }
 
-    const inputs = document.querySelectorAll('input[placeholder], textarea[placeholder]');
-    inputs.forEach(el => {
-      let p = el.getAttribute('placeholder');
-      if (p && translations.ar[p]) {
-        if (!enStrings.has(el)) enStrings.set(el, p);
-        el.setAttribute('placeholder', translations.ar[p]);
-      }
-    });
-
-    const options = document.querySelectorAll('option');
-    options.forEach(el => {
-      let str = el.innerText.trim();
-      if (str && translations.ar[str]) {
-        if (!enStrings.has(el)) enStrings.set(el, str);
-        el.innerText = translations.ar[str];
-      }
-    });
-  }
-
-  function restoreEn() {
-    for (let [node, str] of enStrings.entries()) {
-      if (node.nodeType === Node.TEXT_NODE) {
-        node.nodeValue = str;
-      } else {
-        if (node.tagName === 'INPUT' || node.tagName === 'TEXTAREA') {
-          node.setAttribute('placeholder', str);
-        } else {
-          node.innerText = str;
+    function translateToAr() {
+      const skipSelectors = '.cart-items, nav, script, style'; // Skip modifying cart generated raw, we apply translation later if needed, wait, better to traverse all text nodes carefully!
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      let node;
+      while ((node = walker.nextNode())) {
+        let str = node.nodeValue.trim();
+        if (str && translations.ar[str]) {
+          if (!enStrings.has(node)) enStrings.set(node, node.nodeValue);
+          node.nodeValue = node.nodeValue.replace(str, translations.ar[str]);
         }
       }
-    }
-  }
 
-  let cart = [];
-
-  function openCart() {
-    document.getElementById('cart-overlay').classList.add('open');
-    document.getElementById('cart-drawer').classList.add('open');
-    renderCart();
-  }
-
-  function closeCart() {
-    document.getElementById('cart-overlay').classList.remove('open');
-    document.getElementById('cart-drawer').classList.remove('open');
-  }
-
-  function addToCart(name, icon, priceStr, price) {
-    const existing = cart.find(i => i.name === name);
-      if (existing) {
-        existing.qty++;
-      } else {
-        cart.push({ name, icon, priceStr, price, qty: 1 });
-      }
-      updateCartCount();
-      showToast('✅ ' + name + ' added to cart!');
-      renderCart();
-    }
-
-    function removeFromCart(idx) {
-      cart.splice(idx, 1);
-      updateCartCount();
-      renderCart();
-    }
-
-    function changeQty(idx, delta) {
-      cart[idx].qty = Math.max(1, cart[idx].qty + delta);
-      renderCart();
-      updateCartCount();
-    }
-
-    function updateCartCount() {
-      const count = cart.reduce((a, i) => a + i.qty, 0);
-      document.getElementById('cart-count').textContent = count;
-    }
-
-    function renderCart() {
-      const container = document.getElementById('cart-items');
-      const footer = document.getElementById('cart-footer');
-      if (cart.length === 0) {
-        container.innerHTML = '<div class="cart-empty"><div class="empty-icon">🛒</div><p>Your cart is empty.<br/>Start shopping!</p></div>';
-        footer.style.display = 'none';
-        return;
-      }
-      footer.style.display = 'block';
-      let total = 0;
-      let html = '';
-      cart.forEach((item, i) => {
-        total += item.price * item.qty;
-        let iconHtml = item.icon.indexOf('images/') !== -1 ? '<img src="' + item.icon + '" alt="">' : item.icon;
-        html += `
-        <div class="cart-item">
-          <div class="ci-icon">${iconHtml}</div>
-          <div class="ci-info">
-            <div class="ci-name">${item.name}</div>
-            <div class="ci-price">${item.priceStr}</div>
-            <div class="ci-qty">
-              <button class="qty-btn" onclick="changeQty(${i},-1)">−</button>
-              <span class="qty-num">${item.qty}</span>
-              <button class="qty-btn" onclick="changeQty(${i},1)">+</button>
-            </div>
-          </div>
-          <span class="ci-remove" onclick="removeFromCart(${i})">✕</span>
-        </div>`;
+      const inputs = document.querySelectorAll('input[placeholder], textarea[placeholder]');
+      inputs.forEach(el => {
+        let p = el.getAttribute('placeholder');
+        if (p && translations.ar[p]) {
+          if (!enStrings.has(el)) enStrings.set(el, p);
+          el.setAttribute('placeholder', translations.ar[p]);
+        }
       });
-      container.innerHTML = html;
-      document.getElementById('cart-total').textContent = 'KD ' + total.toFixed(3);
+
+      const options = document.querySelectorAll('option');
+      options.forEach(el => {
+        let str = el.innerText.trim();
+        if (str && translations.ar[str]) {
+          if (!enStrings.has(el)) enStrings.set(el, str);
+          el.innerText = translations.ar[str];
+        }
+      });
+    }
+
+    function restoreEn() {
+      for (let [node, str] of enStrings.entries()) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          node.nodeValue = str;
+        } else {
+          if (node.tagName === 'INPUT' || node.tagName === 'TEXTAREA') {
+            node.setAttribute('placeholder', str);
+          } else {
+            node.innerText = str;
+          }
+        }
+      }
     }
 
     function showToast(msg) {
@@ -2593,7 +2487,24 @@
       toast.classList.add('show');
       setTimeout(() => toast.classList.remove('show'), 3000);
     }
-  </script>
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+      document.querySelectorAll('.product-card, .deal-card').forEach((el, index) => {
+        el.classList.add('fade-init');
+        el.style.animationDelay = (index % 4) * 0.1 + 's';
+        observer.observe(el);
+      });
+    });
+    \n</script>
 </body>
 
 </html>
